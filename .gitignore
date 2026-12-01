@@ -11,3 +11,7 @@ venv/
 env/
 
 *.txt
+
+# Ignore haskell build files
+*.o
+*.hi
