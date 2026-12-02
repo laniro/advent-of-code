@@ -40,8 +40,10 @@ def two():
             corner4 = (x2,y1)
             rectangle = shapely.geometry.Polygon([corner1, corner3, corner2, corner4])
             if rectangle.within(floor):
-                #plot([floor], [rectangle])
-                max_area = max(max_area, (abs(x1-x2)+1) * (abs(y1-y2)+1))
+                area = (abs(x1-x2)+1) * (abs(y1-y2)+1)
+                if area > max_area:
+                    plot([floor], [rectangle])
+                max_area = max(max_area, area)
     return max_area
 
 print(two())
