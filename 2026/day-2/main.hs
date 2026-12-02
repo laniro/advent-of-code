@@ -6,9 +6,6 @@ main = do
     print $ solve 0 (sort (map char2colour x))
     -- dont sort for part 1, sort for part 2
 
-repeating :: [Colour]
-repeating = map char2colour "roygbv"
-
 solve :: Int -> [Colour] -> Int
 solve _ [] = 0
 solve c (x:xs) = n + solve (index x) xs 
